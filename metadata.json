@@ -1,0 +1,7 @@
+{
+  "name": "考研调剂助手 (Postgrad Adjustment Assistant)",
+  "description": "一个专业的考研调剂信息撮合平台，帮助考生快速匹配理想院校，消除信息差。",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

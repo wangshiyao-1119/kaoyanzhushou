@@ -1,0 +1,28 @@
+# Community Features Walkthrough (Phase 4)
+
+We have successfully implemented a persistent community discussion system with nested replies and a like-button interaction.
+
+## Changes Made
+
+### 1. Database Schema (Supabase)
+- **Nested Replies**: Added `parent_id` to `community_posts` to support threaded conversations.
+- **Like System**: New `post_likes` table with triggers to automatically update `likes_count`.
+- **User Profiles**: Added an auto-trigger to create profiles (nickname/avatar) for new users upon sign-up.
+
+### 2. Community UI ([Community.tsx](file:///Users/wangshiyao/Documents/privacy/%E8%80%83%E7%A0%94%E8%B0%83%E5%89%82%E5%8A%A9%E6%89%8BV2/%E8%80%83%E7%A0%94%E8%B0%83%E5%89%82%E5%8A%A9%E6%89%8B-%28postgrad-adjustment-assistant%29%20%281%29/views/Community.tsx))
+- **Real-time Data**: Replaced mock data with Supabase fetches.
+- **Post & Reply**: Users can now post top-level comments or reply to others.
+- **Interactions**: Functional like button that persists across sessions.
+- **Dynamic Headers**: The discussion view now correctly fetches and displays the university name and logo.
+
+### 3. Profile Integration ([Home.tsx](file:///Users/wangshiyao/Documents/privacy/%E8%80%83%E7%A0%94%E8%B0%83%E5%89%82%E5%8A%A9%E6%89%8BV2/%E8%80%83%E7%A0%94%E8%B0%83%E5%89%82%E5%8A%A9%E6%89%8B-%28postgrad-adjustment-assistant%29%20%281%29/views/Home.tsx))
+- **Persistent Profile**: The "Mine" (我的) view now displays the user's real nickname and avatar from Supabase.
+- **Activity Stats**: Added placeholders for "My Posts" and "Total Likes" tracking.
+
+## Validation Results
+- Verified that posts are correctly linked to universities via `uni_id`.
+- Verified that replies are correctly nested under their parent posts.
+- Verified that liking/unliking correctly updates the vote count via database triggers.
+
+![Community Preview](https://picsum.photos/seed/community_demo/600/400)
+> *Placeholder for UI demonstration image*
